@@ -1,0 +1,421 @@
+/* ---------- Global ---------- */
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: #f9fafc; /* light background */
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #ffffff, #f6f6f9);
+  padding: 14px 30px;
+  color: #444;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar span:first-child {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f0a500; /* soft gold */
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.navbar span {
+  margin-right: 15px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #4a5568;
+  margin-right: 15px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar a:hover {
+  color: #f0a500;
+}
+
+.navbar button {
+  background: #e0c097;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.navbar button:hover {
+  background: #d1b280;
+  transform: scale(1.05);
+}
+
+/* ---------- Auth Cards (Login/Register) ---------- */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 420px;
+  margin: 40px auto;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  animation: fadeInUp 0.7s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card h2 {
+  text-align: center;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+/* Inputs */
+.card input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fdfdfd;
+  transition: all 0.3s ease;
+}
+
+.card input:focus {
+  border-color: #f0a500;
+  outline: none;
+  box-shadow: 0 0 6px rgba(240, 165, 0, 0.3);
+}
+
+/* Buttons */
+.card button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  background: #f0a500;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.card button:hover {
+  background: #d18e00;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.error {
+  color: #e63946;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.link {
+  color: #f0a500;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Dashboard ---------- */
+.dashboard {
+  padding: 20px;
+  text-align: center;
+}
+
+.dashboard h2 {
+  color: #444;
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.05);
+}
+
+/* ---------- Forms ---------- */
+.manager-form, .client-form {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+  transition: transform 0.3s;
+}
+
+.manager-form:hover, .client-form:hover {
+  transform: translateY(-3px);
+}
+
+.manager-form input, .client-form input {
+  background: #fdfdfd;
+  border: 1px solid #ddd;
+}
+
+.manager-form input:focus, .client-form input:focus {
+  border-color: #f0a500;
+}
+
+/* ---------- Product Grid ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  margin-top: 20px;
+}
+
+.product-card {
+  border-radius: 16px;
+  width: 100%;
+  max-width: 280px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.product-image {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  background: #fafafa;
+  padding: 12px;
+}
+
+.product-info {
+  padding: 14px;
+  text-align: center;
+}
+
+.product-info h3 {
+  margin: 6px 0;
+  font-size: 18px;
+  color: #444;
+}
+
+.product-info p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.btn-delete {
+  background: #f6c065;
+  color: #333;
+  border: none;
+  padding: 8px 14px;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn-delete:hover {
+  background: #e2a93f;
+  transform: scale(1.05);
+}
+
+/* Container for responsiveness */
+.orders-table-container {
+  overflow-x: auto;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  margin: 20px auto;
+  max-width: 1000px;
+}
+
+/* Container for Orders Table */
+.orders-table-container {
+  overflow-x: auto;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  margin: 20px auto;
+  max-width: 1000px;
+}
+
+/* Orders Table */
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.orders-table th {
+  background: #fdfdfd;
+  color: #444;
+  font-weight: 600;
+}
+
+.orders-table tr:hover {
+  background: #fef5e5;
+  transition: background 0.3s;
+}
+
+
+/* ---------- Client Orders List ---------- */
+.client-orders-list {
+  list-style: none;
+  padding: 0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.client-orders-list li {
+  background: #ffffff;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.client-orders-list li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+/* ---------- My Orders Section (Client) ---------- */
+.client-orders-list {
+  list-style: none;
+  padding: 0;
+  max-width: 700px;
+  margin: 30px auto;
+}
+
+.order-card {
+  background: #ffffff;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  border-left: 6px solid #f0a500;
+}
+
+.order-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.order-header strong {
+  font-size: 16px;
+  color: #444;
+}
+
+.order-date {
+  font-size: 13px;
+  color: #777;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  background: #f0a500;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.btn:hover {
+  background: #d18e00;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  .manager-form, .client-form {
+    max-width: 90%;
+  }
+}
+
+/* main.css */
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;  /* allow multiple rows */
+  gap: 20px;        /* spacing between cards */
+  justify-content: center; /* center all cards */
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  width: 220px;     /* fixed width for uniform cards */
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.product-info h4 {
+  margin: 5px 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.product-info p {
+  margin: 2px 0;
+  font-size: 14px;
+}
